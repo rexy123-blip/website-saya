@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PT PRAR — Permata Rizqi Alam Raya</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#070707 0%, #0f1112 60%);
+      color:#e8efe6;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    
+    header{
+      background: linear-gradient(90deg,#2f8f2f,#256b25);
+      color:white;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      padding:18px 28px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.45);
+      position:sticky; top:0; z-index:40;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      background:linear-gradient(135deg,#2f8f2f,#256b25);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;
+      box-shadow: 0 6px 20px rgba(39,105,39,0.14);
+      font-size:18px;
+    }
+    .title{
+      font-size:20px;font-weight:700;
+    }
+    .subtitle{font-size:12px;opacity:0.92}
+
+    
+    nav{
+      display:flex;
+      gap:14px;
+      margin-left:auto;
+      align-items:center;
+    }
+    nav a{
+      color:rgba(255,255,255,0.92);
+      text-decoration:none;
+      padding:8px 12px;border-radius:8px;
+      font-weight:600;font-size:14px;
+      transition: background .18s, transform .12s;
+    }
+    nav a:hover{ background: rgba(255,255,255,0.06); transform: translateY(-2px) }
+
+    
+    main{ max-width:1180px; margin:36px auto; padding:0 20px 60px; }
+
+    
+    .hero{
+      position:relative;
+      border-radius:14px;
+      overflow:hidden;
+      height:320px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:28px;
+      background: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(8,10,8,0.45), rgba(2,4,2,0.6));
+    }
+    .hero .welcome{
+      position:relative; z-index:2; text-align:center; color:#f4fff4;
+    }
+    .hero h1{ font-size:32px; color:#dff6df; text-shadow:0 6px 28px rgba(12,30,12,0.55) }
+    .hero p{ color:rgba(240,255,240,0.9); margin-top:8px; max-width:860px }
+
+    
+    .section{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:28px;
+      margin-bottom:22px;
+      box-shadow: 0 10px 30px rgba(3,7,3,0.45);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .section h2{ color:#bfe9b8; margin-bottom:10px; font-size:20px; text-align:center }
+    .section p{ color: #d7e7d7; line-height:1.7; text-align:center; max-width:920px; margin:0 auto }
+
+    
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:16px;
+      margin-top:18px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      padding:16px;border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      transition: transform .18s ease, box-shadow .18s;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 48px rgba(33,100,33,0.14) }
+    .card h3{ color:#e9f9e9; font-size:16px; margin-bottom:6px }
+    .card p{ color: #cfe7cf; font-size:14px }
+
+    
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:12px;margin-top:14px;
+    }
+    .gallery img{
+      width:100%; height:160px; object-fit:cover; border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 30px rgba(2,4,2,0.6);
+      transition: transform .18s ease, box-shadow .18s;
+    }
+    .gallery img:hover{ transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 48px rgba(39,105,39,0.12) }
+
+    
+    .stats{
+      display:flex; gap:12px; justify-content:center; margin-top:14px; flex-wrap:wrap;
+    }
+    .stat{
+      background: linear-gradient(90deg, rgba(47,143,47,0.08), rgba(47,143,47,0.03));
+      padding:14px 18px; border-radius:10px; min-width:120px; text-align:center;
+      border:1px solid rgba(47,143,47,0.06);
+    }
+    .stat h4{ color:#dff6df; margin-bottom:6px }
+    .stat p{ color: #cfe7cf; font-size:13px }
+
+    
+    footer{
+      background: linear-gradient(90deg,#2f8f2f,#256b25);
+      color:white; text-align:center; padding:18px 20px; margin-top:26px;
+    }
+
+   
+    @media (max-width:900px){
+      .hero{height:260px}
+      .hero h1{font-size:22px}
+    }
+    @media (max-width:520px){
+      nav{display:none}
+      header{padding:14px}
+      .title{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">PR</div>
+    <div>
+      <div class="title">PT PRAR</div>
+      <div class="subtitle">Permata Rizqi Alam Raya</div>
+    </div>
+
+    <nav aria-label="utama">
+      <a href="#profil">Profil</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#produk">Produk</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" role="img" aria-label="Rumah modern">
+      <div class="welcome">
+        <h1>Selamat Datang di PT PRAR</h1>
+        <p>Permata Rizqi Alam Raya — hunian modern, hijau, dan berkualitas. Jelajahi portofolio dan layanan kami.</p>
+      </div>
+    </div>
+
+    <div class="section" id="profil">
+      <h2>Profil Perusahaan</h2>
+      <p>PT PRAR adalah pengembang properti yang mengedepankan desain modern, kenyamanan, dan konsep ramah lingkungan. Kami bekerja dengan standar profesional untuk menciptakan hunian bernilai dan berkelanjutan.</p>
+    </div>
+
+    <div class="section" id="layanan">
+      <h2>Layanan Kami</h2>
+      <div class="grid">
+        <div class="card"><h3>Pembangunan Perumahan</h3><p>Perumahan modern dengan tata ruang dan fasilitas berkualitas.</p></div>
+        <div class="card"><h3>Pengelolaan Area</h3><p>Manajemen ruang terbuka, taman, dan infrastruktur pendukung.</p></div>
+        <div class="card"><h3>Properti Komersial</h3><p>Ruko dan gedung komersial yang strategis dan fungsional.</p></div>
+        <div class="card"><h3>Konsultasi Desain</h3><p>Solusi desain dan renovasi untuk kebutuhan klien.</p></div>
+      </div>
+    </div>
+
+    <div class="section" id="produk">
+      <h2>Produk Unggulan</h2>
+      <p>Hunian minimalis-modern, townhouse, dan cluster eksklusif dengan lingkungan hijau dan fasilitas lengkap untuk kenyamanan keluarga.</p>
+      <div class="stats">
+        <div class="stat"><h4>30+</h4><p>Proyek Selesai</p></div>
+        <div class="stat"><h4>15+</h4><p>Proyek Berjalan</p></div>
+        <div class="stat"><h4>50+</h4><p>Klien Puas</p></div>
+      </div>
+    </div>
+
+    <div class="section" id="galeri">
+      <h2>Galeri Properti</h2>
+      <div class="gallery">
+        <img src="https://img.pinhome.id/unsafe/rs:fit:400:600/plain/pinhome-production/secondary-listing/0867ac53-3ef7-440a-a972-ee21522085ef.jpg" alt="Rumah 1">
+        <img src="https://sikumbang.tapera.go.id/public/upload/2025/02/13/file-4065f33f-5c39-49f3-8637-56c087fc0a95.jpg" alt="Rumah 2">
+        <img src="https://webfile.rumaindo.com//img/iklan/2024/07/properti-36893-1.jpeg?token=20240724113649" alt="Rumah 3">
+        
+      </div>
+    </div>
+
+    <div class="section" id="kontak">
+      <h2>Kontak & Alamat</h2>
+      <p>📍 Villa Gading Harapan, Kav Risma,Jihan,Akbar • ☎ (022) 123-4567 • ✉ info@ptprar.co.id</p>
+    </div>
+  </main>
+
+  <footer>© <span id="y"></span> PT Permata Rizqi Alam Raya</footer>
+
+  <script>
+   
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    
+    const links = document.querySelectorAll('nav a');
+    links.forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) window.scrollTo({ top: el.offsetTop - 20, behavior:'smooth' });
+      });
+    });
+
+    
+    function onScroll(){
+      const sections = document.querySelectorAll('main .section');
+      let idx = -1;
+      sections.forEach((s,i)=>{
+        const top = s.getBoundingClientRect().top;
+        if(top <= 120) idx = i;
+      });
+      links.forEach(l=> l.style.opacity = '0.95');
+      if(idx >= 0 && links[idx]) links[idx].style.opacity = '1';
+    }
+    document.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login | PT PRAR</title>
+  <style>
+    
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:#0b0b0b;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    
+    .hero {
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        linear-gradient(180deg, rgba(3,7,3,0.45), rgba(2,4,2,0.65)),
+        url('') center/cover no-repeat;
+    }
+
+    
+    .card{
+      width:360px;
+      background: rgba(255,255,255,0.04);
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(3,7,3,0.6);
+      border: 1px solid rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+      color:#edf7ed;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:12px;
+    }
+    .logo{
+      width:46px;height:46px;border-radius:10px;
+      background:linear-gradient(135deg,#2f8f2f,#256b25);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;
+      box-shadow: 0 6px 18px rgba(39,105,39,0.14);
+      font-size:16px;
+    }
+    .brand-title{font-weight:600; font-size:18px; color:#e9f6ea}
+    .brand-sub{font-size:12px;color:rgba(230,245,230,0.7)}
+
+    .lead{margin:10px 0 18px;color:rgba(230,245,230,0.88);font-size:14px}
+
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:12px 14px;
+      margin-top:8px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background: rgba(0,0,0,0.35);
+      color:#fff;
+      font-size:14px;
+      outline:none;
+      transition: box-shadow .18s ease, transform .12s ease;
+    }
+    input:focus{ box-shadow:0 6px 18px rgba(39,105,39,0.08); transform: translateY(-2px) }
+
+    .btn{
+      margin-top:14px;
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      background: linear-gradient(90deg,#2f8f2f,#3fb34a);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 24px rgba(47,143,47,0.12);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover{ transform: translateY(-3px); box-shadow: 0 14px 36px rgba(47,143,47,0.18) }
+
+    .note{font-size:13px;color:rgba(230,245,230,0.65);text-align:center;margin-top:10px}
+
+    .error{
+      margin-top:10px;
+      color:#ffb4b4;
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* small screen */
+    @media (max-width:420px){
+      .card{ width:92%; padding:20px }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="card" role="dialog" aria-label="Login PT PRAR">
+      <div class="brand">
+        <div class="logo">PR</div>
+        <div>
+          <div class="brand-title">PT PRAR</div>
+          <div class="brand-sub">Permata Rizqi Alam Raya</div>
+        </div>
+      </div>
+
+      <div class="lead">Selamat datang — masuk untuk melihat profil & portofolio properti kami.</div>
+
+      <label style="display:block;font-size:13px;color:rgba(230,245,230,0.7)">Username</label>
+      <input id="u" type="text" placeholder="admin" autocomplete="username">
+
+      <label style="display:block;font-size:13px;color:rgba(230,245,230,0.7);margin-top:8px">Password</label>
+      <input id="p" type="password" placeholder="••••••" autocomplete="current-password">
+
+      <button class="btn" onclick="doLogin()">Masuk</button>
+
+      <div class="error" id="err" aria-live="polite"></div>
+      <div class="note">Coba: <strong>admin</strong> / <strong>12345</strong></div>
+    </div>
+  </div>
+
+  <script>
+    function doLogin(){
+      const u = document.getElementById('u').value.trim();
+      const p = document.getElementById('p').value.trim();
+      const err = document.getElementById('err');
+      err.textContent = '';
+
+      if(u === 'admin' && p === '12345'){
+        
+        window.location.href = 'index.html';
+      } else {
+        err.textContent = 'Username atau password salah.';
+        
+        const btn = document.querySelector('.btn');
+        btn.style.transform = 'translateY(0)';
+        btn.style.boxShadow = '0 6px 16px rgba(0,0,0,0.2)';
+      }
+    }
+
+    
+    document.getElementById('p').addEventListener('keydown', function(e){
+      if(e.key === 'Enter') doLogin();
+    });
+  </script>
+</body>
+</html>
